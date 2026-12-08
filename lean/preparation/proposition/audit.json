@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The m = 0 diagonal has no admissible pair. The terms with k = 0 contribute 1/n.",
+      "clause": "logarithmic-diagonal",
+      "conclusion": "The rational sum at degree m is the ordinary coefficient of the logarithm in OEIS %N.",
+      "definitions": "Nat.choose is the ordinary binomial coefficient. The binomial top n + k − 1 is a natural, and the cast to ℚ makes division by n rational.",
+      "dependencies": "PowerSeries.mk, Finset.range, Nat.choose and the natural-to-rational cast.",
+      "hypotheses": "The filter includes n > 0 before using its reciprocal. Each member of the diagonal has n ≤ m and k ≤ m, so both Finset.range (m + 1) bounds preserve all terms.",
+      "nonvacuity": "At positive m, n = m and k = 0 is admissible. The degree-one logarithmic coefficient is 1.",
+      "quantifiers": "The source uses every positive natural n and all natural k. For every natural m the diagonal n + k = m contains exactly the pairs contributing in degree m.",
+      "scope_and_credit": "Paul D. Hanna’s A181074 %N uses exponent k + 1. Its two adjacent %C lines describe a distinct nonintegral series with exponent k.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A has constant coefficient 1, in agreement with the OEIS offset and displayed expansion.",
+      "clause": "formal-exponential",
+      "conclusion": "A(x) is exactly the ordinary generating function obtained by the displayed exponential.",
+      "definitions": "Mathlib’s PowerSeries.exp ℚ has coefficient 1/m! in degree m. Substitution takes the inner series first and the exponential second.",
+      "dependencies": "Mathlib.RingTheory.PowerSeries.Exp and Mathlib.RingTheory.PowerSeries.Substitution.",
+      "hypotheses": "The inner logarithm has constant coefficient zero, so its powers define formal substitution coefficientwise.",
+      "nonvacuity": "The exponential is well-defined in ℚ[[x]] and begins 1 + x + 2x².",
+      "quantifiers": "The definition forms a single formal series A over ℚ with coefficients in every natural degree.",
+      "scope_and_credit": "A181074 is the ordinary exponential series. A181075 gives m times the logarithmic coefficient in each positive degree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "OEIS %O starts at 0. The constant term is 1 and admits witness z = 1.",
+      "clause": "all-degree-integrality",
+      "conclusion": "Every coefficient of the exact exponential is integral.",
+      "definitions": "The integer witness is coerced into ℚ and equated to the ordinary coefficient.",
+      "dependencies": "PowerSeries.coeff, the fixed exponential and the canonical embedding ℤ → ℚ.",
+      "hypotheses": "The claim adds no premises to the definitions of the fixed series.",
+      "nonvacuity": "The quantifier includes 0 and every positive degree. The exponential has the explicitly defined coefficients in every degree.",
+      "quantifiers": "For every natural degree m the claim supplies an integer z which can depend on m.",
+      "scope_and_credit": "Paul D. Hanna’s original conjecture is present in OEIS A181074 revision 1, with author date Oct 02 2010. TrureTuring’s later Blueprint Theorem 1.6 and fixed Lean declaration HannaA181074Integrality.result supply the complete proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "24dc29fcb70314aa41da8bbf23e9dcdb760c82eff75cd639ca66be9552390317",
+  "repository": "lean4human/L4H-20261208-091547-243F-HannaA181074Integrality",
+  "reviewer_operation": "site-review-g9-_vDGIE-qkWAPnvhqK8jnr8KDC4RO6GX3dfdsr24c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The official OEIS snapshot and pinned export of revision 9 agree on the formula, original conjecture, zero offset and author credit. The source uses an unbounded inner index, exponent k + 1 and the ordinary formal exponential over ℚ. The frozen source and its Target.lean preserve all those clauses and every natural degree. The adjacent exponent-k series and the separately indexed family variants have different coefficients.",
+  "source_digest": "92f9faa06f4fc0edffee3d47b19a8e3164a8fe6fb8eb57c7f245dd3efd56b06e",
+  "target_id": "proposition"
+}
