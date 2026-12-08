@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "L(x)=\\sum_{n\\ge 1}\\sum_{k\\ge 0}\\binom{n+k-1}{k}^{k+1}\\frac{x^{n+k}}{n},",
+      "id": "logarithmic-diagonal",
+      "lean_fragment": "if 0 < n ∧ n + k = m then\n          (((n + k - 1).choose k : ℕ) : ℚ) ^ (k + 1) / (n : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\qquad A(x)=\\exp(L(x)).",
+      "id": "formal-exponential",
+      "lean_fragment": "PowerSeries.subst hannaA181074Logarithm (PowerSeries.exp ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hanna conjectured that all ordinary coefficients of $A(x)$ are integers. That is, for every nonnegative integer $m$ there exists an integer $z$ such that $[x^m]A(x)=z$ in $\\mathbb Q$, using the canonical embedding $\\mathbb Z\\hookrightarrow\\mathbb Q$.",
+      "id": "all-degree-integrality",
+      "lean_fragment": "∀ m : ℕ, ∃ z : ℤ, PowerSeries.coeff m hannaA181074Series = (z : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4f131efd835a959e2e69117b73c0f57a0222244c",
+  "reading": {
+    "en": {
+      "contribution": "OEIS A181074 proposes all-degree integrality for the formal exponential of the negative-binomial array with exponent k + 1.",
+      "credit": "Paul D. Hanna proposed the conjecture in OEIS A181074 (author date October 2, 2010). G. C. Greubel supplied a coefficient table. TrureTuring later proved the full claim in Blueprint Theorem 1.6 and the corresponding Lean declaration.",
+      "motivation": "The logarithmic coefficients have rational summands with denominators n. The conjecture asks if the ordinary exponential has integer coefficients in every degree.",
+      "statement": "Define the following formal power series in $\\mathbb Q[[x]]$.\n\n$$\nL(x)=\\sum_{n\\ge 1}\\sum_{k\\ge 0}\\binom{n+k-1}{k}^{k+1}\\frac{x^{n+k}}{n},\n\\qquad A(x)=\\exp(L(x)).\n$$\n\nHanna conjectured that all ordinary coefficients of $A(x)$ are integers. That is, for every nonnegative integer $m$ there exists an integer $z$ such that $[x^m]A(x)=z$ in $\\mathbb Q$, using the canonical embedding $\\mathbb Z\\hookrightarrow\\mathbb Q$.",
+      "title": "Paul D. Hanna’s OEIS A181074 integrality conjecture"
+    },
+    "zh": {
+      "contribution": "OEIS A181074 提出了负二项式系数取 k + 1 次幂构成的形式指数的全次数整性猜想。",
+      "credit": "Paul D. Hanna 在 OEIS A181074 提出猜想，条目署名日期为 2010 年 10 月 2 日。G. C. Greubel 提供系数表。TrureTuring 后来的 Blueprint 定理 1.6 及对应 Lean 声明证明了完整命题。",
+      "motivation": "对数级数的各项含有分母 n。猜想询问取形式指数后，每一阶普通幂级数系数是否都是整数。",
+      "statement": "在 $\\mathbb Q[[x]]$ 中定义形式幂级数。\n\n$$\nL(x)=\\sum_{n\\ge 1}\\sum_{k\\ge 0}\\binom{n+k-1}{k}^{k+1}\\frac{x^{n+k}}{n},\n\\qquad A(x)=\\exp(L(x)).\n$$\n\nHanna 猜想 $A(x)$ 的每个普通幂级数系数均为整数。也就是说，对每个非负整数 $m$，都存在整数 $z$，使 $[x^m]A(x)=z$ 在 $\\mathbb Q$ 中成立，其中 $z$ 通过标准嵌入 $\\mathbb Z\\hookrightarrow\\mathbb Q$ 视为有理数。",
+      "title": "Paul D. Hanna 的 OEIS A181074 整系数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-091547-243F-HannaA181074Integrality",
+  "review_scope": {
+    "boundary_cases": "At m = 0 the logarithmic coefficient is zero and the exponential coefficient is 1, as required by the offset in %O.",
+    "correspondence": {
+      "conclusion": "Every ordinary coefficient of A belongs to the image of ℤ → ℚ.",
+      "correspondence": "The frozen English manuscript and the submitted Chinese translation implement the original OEIS formula and conjecture. The frozen Lean definitions express the same finite diagonal, formal composition and all-degree quantifier.",
+      "definitions": "L has the literal diagonal sum of the negative binomial powers divided by n, and A is the formal exponential of L over ℚ.",
+      "hypotheses": "Use n ≥ 1 and k ≥ 0 over natural indices. Each degree m takes just the pairs n + k = m.",
+      "reviewer": "site-review-g9-_vDGIE-qkWAPnvhqK8jnr8KDC4RO6GX3dfdsr24c",
+      "scope": "A181074 alone. A181070, A181076, A181078 and A181080 use independently specified arrays, and A181075 records the corresponding logarithmic coefficients.",
+      "source_statement": "OEIS A181074/internal revision 9, Aug 03 2024, %N, first %C, %O and %A. The conjecture and credit also appear in the original history entry."
+    },
+    "dependencies": "OEIS A181074 %N, first %C, %O and %A. Mathlib formal power series and binomial coefficients. The later full result is pinned at TrureTuring commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "domains": "All natural degree indices m. Rational formal power series and integer coefficient witnesses.",
+    "nonvacuity": "The summand n = 1 and k = 0 gives the degree-one term. Every m > 0 admits a diagonal pair, and the exponential defines all coefficients.",
+    "preparer": "site-publication-4f131efd835a959e2e69117b73c0f57a0222244c",
+    "reviewer": "site-review-g9-_vDGIE-qkWAPnvhqK8jnr8KDC4RO6GX3dfdsr24c",
+    "source_sha256": "92f9faa06f4fc0edffee3d47b19a8e3164a8fe6fb8eb57c7f245dd3efd56b06e",
+    "target_digest": "b03ab302a15d80f9964ded4726f3004395fb0d62334bde616ae327b48783644f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A181074/internal, revision #9 (August 3, 2024), %N, first %C “Conjecture: this sequence consists entirely of integers.”, %O (0,3), and %A (October 2, 2010).",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed the conjecture in OEIS A181074. TrureTuring’s repository-derived Theorem 1.6 in Hanna A181074 Integrality proves the full conjecture using prime-scaling congruences and the Dold exponential integrality criterion. The Lean declaration D5.S1.Recurrence.Algebraic.HannaA181074Integrality.result is pinned in the references.",
+    "revision": "4f131efd835a959e2e69117b73c0f57a0222244c",
+    "sha256": "92f9faa06f4fc0edffee3d47b19a8e3164a8fe6fb8eb57c7f245dd3efd56b06e"
+  },
+  "source_digest": "92f9faa06f4fc0edffee3d47b19a8e3164a8fe6fb8eb57c7f245dd3efd56b06e",
+  "sources": {
+    "README.md": {
+      "sha256": "92f9faa06f4fc0edffee3d47b19a8e3164a8fe6fb8eb57c7f245dd3efd56b06e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Exp\nimport Mathlib.RingTheory.PowerSeries.Substitution\n\nopen scoped BigOperators\n\n/-- The coefficient of degree `m` is the finite diagonal `n + k = m` with `n > 0`. -/\nnoncomputable def hannaA181074Logarithm : PowerSeries ℚ :=\n  PowerSeries.mk fun m =>\n    ∑ n ∈ Finset.range (m + 1),\n      ∑ k ∈ Finset.range (m + 1),\n        if 0 < n ∧ n + k = m then\n          (((n + k - 1).choose k : ℕ) : ℚ) ^ (k + 1) / (n : ℚ)\n        else 0\n\n/-- Substitute the logarithm into the rational formal exponential. -/\nnoncomputable def hannaA181074Series : PowerSeries ℚ :=\n  PowerSeries.subst hannaA181074Logarithm (PowerSeries.exp ℚ)\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, ∃ z : ℤ, PowerSeries.coeff m hannaA181074Series = (z : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "b03ab302a15d80f9964ded4726f3004395fb0d62334bde616ae327b48783644f"
+  },
+  "target_id": "proposition"
+}
