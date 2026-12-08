@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-091547-243F-HannaA181074Integrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define the following formal power series in $\\mathbb Q[[x]]$.\n\n$$\nL(x)=\\sum_{n\\ge 1}\\sum_{k\\ge 0}\\binom{n+k-1}{k}^{k+1}\\frac{x^{n+k}}{n},\n\\qquad A(x)=\\exp(L(x)).\n$$\n\nHanna conjectured that all ordinary coefficients of $A(x)$ are integers. That is, for every nonnegative integer $m$ there exists an integer $z$ such that $[x^m]A(x)=z$ in $\\mathbb Q$, using the canonical embedding $\\mathbb Z\\hookrightarrow\\mathbb Q$.",
+          "title": "Paul D. Hanna’s OEIS A181074 integrality conjecture",
+          "value": "The conjecture asks for integrality in every degree after exponentiating a rational series whose diagonal sums contain the denominators $n$. It tests whether those denominators cancel in the ordinary coefficients of the formal exponential."
+        },
+        "zh": {
+          "statement": "在 $\\mathbb Q[[x]]$ 中定义形式幂级数。\n\n$$\nL(x)=\\sum_{n\\ge 1}\\sum_{k\\ge 0}\\binom{n+k-1}{k}^{k+1}\\frac{x^{n+k}}{n},\n\\qquad A(x)=\\exp(L(x)).\n$$\n\nHanna 猜想 $A(x)$ 的每个普通幂级数系数均为整数。也就是说，对每个非负整数 $m$，都存在整数 $z$，使 $[x^m]A(x)=z$ 在 $\\mathbb Q$ 中成立，其中 $z$ 通过标准嵌入 $\\mathbb Z\\hookrightarrow\\mathbb Q$ 视为有理数。",
+          "title": "Paul D. Hanna 的 OEIS A181074 整系数猜想",
+          "value": "该猜想考察对角和中含有分母 $n$ 的有理系数级数取形式指数后，分母是否在每一阶普通幂级数系数中消去。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A181074/internal, revision #9 (August 3, 2024), %N, first %C “Conjecture: this sequence consists entirely of integers.”, %O (0,3), and %A (October 2, 2010).",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna proposed the conjecture in OEIS A181074. TrureTuring’s repository-derived Theorem 1.6 in Hanna A181074 Integrality proves the full conjecture using prime-scaling congruences and the Dold exponential integrality criterion. The Lean declaration D5.S1.Recurrence.Algebraic.HannaA181074Integrality.result is pinned in the references.",
+        "revision": "4f131efd835a959e2e69117b73c0f57a0222244c",
+        "sha256": "92f9faa06f4fc0edffee3d47b19a8e3164a8fe6fb8eb57c7f245dd3efd56b06e"
+      },
+      "state": "preparing",
+      "target_digest": "b03ab302a15d80f9964ded4726f3004395fb0d62334bde616ae327b48783644f"
+    }
+  }
 }
