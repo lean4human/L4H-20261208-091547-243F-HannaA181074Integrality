@@ -24,6 +24,30 @@
           "value": "该猜想考察对角和中含有分母 $n$ 的有理系数级数取形式指数后，分母是否在每一阶普通幂级数系数中消去。"
         }
       },
+      "review": {
+        "boundary_cases": "At m = 0 the logarithmic coefficient is zero and the exponential coefficient is 1, as required by the offset in %O.",
+        "correspondence": {
+          "conclusion": "Every ordinary coefficient of A belongs to the image of ℤ → ℚ.",
+          "correspondence": "The frozen English manuscript and the submitted Chinese translation implement the original OEIS formula and conjecture. The frozen Lean definitions express the same finite diagonal, formal composition and all-degree quantifier.",
+          "definitions": "L has the literal diagonal sum of the negative binomial powers divided by n, and A is the formal exponential of L over ℚ.",
+          "hypotheses": "Use n ≥ 1 and k ≥ 0 over natural indices. Each degree m takes just the pairs n + k = m.",
+          "reviewer": "site-review-g9-_vDGIE-qkWAPnvhqK8jnr8KDC4RO6GX3dfdsr24c",
+          "scope": "A181074 alone. A181070, A181076, A181078 and A181080 use independently specified arrays, and A181075 records the corresponding logarithmic coefficients.",
+          "source_statement": "OEIS A181074/internal revision 9, Aug 03 2024, %N, first %C, %O and %A. The conjecture and credit also appear in the original history entry."
+        },
+        "dependencies": "OEIS A181074 %N, first %C, %O and %A. Mathlib formal power series and binomial coefficients. The later full result is pinned at TrureTuring commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "domains": "All natural degree indices m. Rational formal power series and integer coefficient witnesses.",
+        "evidence": {
+          "audit_sha256": "47827e0802c21ee5cddef73a4c02027eb69a3b7a57c6a3bcd3b0f1ee6989f149",
+          "owner_pull_request": 1,
+          "proposal_sha256": "24dc29fcb70314aa41da8bbf23e9dcdb760c82eff75cd639ca66be9552390317"
+        },
+        "nonvacuity": "The summand n = 1 and k = 0 gives the degree-one term. Every m > 0 admits a diagonal pair, and the exponential defines all coefficients.",
+        "preparer": "site-publication-4f131efd835a959e2e69117b73c0f57a0222244c",
+        "reviewer": "site-review-g9-_vDGIE-qkWAPnvhqK8jnr8KDC4RO6GX3dfdsr24c",
+        "source_sha256": "92f9faa06f4fc0edffee3d47b19a8e3164a8fe6fb8eb57c7f245dd3efd56b06e",
+        "target_digest": "b03ab302a15d80f9964ded4726f3004395fb0d62334bde616ae327b48783644f"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "4f131efd835a959e2e69117b73c0f57a0222244c",
         "sha256": "92f9faa06f4fc0edffee3d47b19a8e3164a8fe6fb8eb57c7f245dd3efd56b06e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b03ab302a15d80f9964ded4726f3004395fb0d62334bde616ae327b48783644f"
     }
   }
